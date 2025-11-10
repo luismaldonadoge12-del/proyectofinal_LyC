@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MindEase Pro 🌙</title>
+  <link rel="stylesheet" href="estilos.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+</head>
+<body>
+  <header>
+    <img src="1.PNG" alt="Logo MindEase." class="logo">
+    <div class="titulo-header">
+      <h1>🧠 MindEase Pro</h1>
+      <p>Registra tu estado emocional, reflexiona y mejora cada día.</p>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="mood-section card">
+      <h2>¿Cómo te sientes hoy?</h2>
+      <div class="mood-buttons">
+        <button onclick="registrarAnimo('Feliz','😊')">😊 Feliz</button>
+        <button onclick="registrarAnimo('Triste','😢')">😢 Triste</button>
+        <button onclick="registrarAnimo('Estresado','😫')">😫 Estresado</button>
+        <button onclick="registrarAnimo('Tranquilo','😌')">😌 Tranquilo</button>
+        <button onclick="registrarAnimo('Motivado','💪')">💪 Motivado</button>
+      </div>
+
+      <div class="custom-mood">
+        <h3>🌈 Agregar emoción personalizada</h3>
+        <input type="text" id="customMood" placeholder="Escribe tu emoción (ej. Agradecido)">
+        <input type="text" id="customEmoji" maxlength="2" placeholder="Emoji opcional">
+        <button onclick="registrarPersonalizado()">Agregar emoción</button>
+        <button onclick="mostrarEmojis()" class="emoji-btn">Elegir emoji 😊</button>
+        <div id="emojiList" class="emoji-list" style="display:none;">
+          <span onclick="seleccionarEmoji('😊')">😊</span>
+          <span onclick="seleccionarEmoji('😢')">😢</span>
+          <span onclick="seleccionarEmoji('😫')">😫</span>
+          <span onclick="seleccionarEmoji('😌')">😌</span>
+          <span onclick="seleccionarEmoji('💪')">💪</span>
+          <span onclick="seleccionarEmoji('🤔')">🤔</span>
+          <span onclick="seleccionarEmoji('❤️')">❤️</span>
+          <span onclick="seleccionarEmoji('😎')">😎</span>
+        </div>
+      </div>
+
+      <div class="nota-personal">
+        <h3>📝 Escribe una nota o pensamiento</h3>
+        <textarea id="notaInput" rows="3" placeholder="Escribe aquí lo que sientes o piensas en este momento..."></textarea>
+      </div>
+    </section>
+
+    <section class="mensaje-section card">
+      <h2>Mensaje para ti 💬</h2>
+      <p id="mensaje"></p>
+      <p id="fraseDia" class="frase-dia"></p>
+    </section>
+
+    <section class="historial-section card">
+      <h2>📅 Historial emocional</h2>
+      <ul id="historial"></ul>
+    </section>
+
+    <section class="grafica-section card">
+      <h2>📊 Estadísticas de tu ánimo</h2>
+      <div class="grafica-container">
+        <canvas id="grafica"></canvas>
+      </div>
+    </section>
+
+    <section class="config-section card">
+      <h2>🎨 Personaliza tu tema</h2>
+      <input type="color" id="colorPicker" value="#4a89dc" />
+      <button onclick="cambiarColor()">Aplicar</button>
+      <button onclick="borrarDatos()" class="danger">Borrar todo</button>
+    </section>
+  </main>
+
+
+  <script>
+    function mostrarEmojis() {
+      const lista = document.getElementById("emojiList");
+      lista.style.display = lista.style.display === "none" ? "flex" : "none";
+    }
+
+    function seleccionarEmoji(emoji) {
+      document.getElementById("customEmoji").value = emoji;
+      document.getElementById("emojiList").style.display = "none";
+    }
+  </script>
+
+  <script src="scripts.js"></script>
+</body>
+</html>
+
+  <footer>
+    <p>MindEase Pro © 2025 | Creado por Carlos Peralta y Luis Maldonado 💡</p>
+  </footer>
